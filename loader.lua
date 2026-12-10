@@ -198,9 +198,9 @@ end
 ]==])
 
     block([==[    rect(x - 1, y - 1, w + 2, h + 2, C.line, 0, 11)]==],[==[    -- The resize grip.]==],[==[    rect(x - 1, y - 1, w + 2, h + 2, C.line, 0, 14)
-    rect(x, y, w, h, C.bg, 1, 13)
+    rect(x, y, w, h, C.bg, 0, 13)
     -- Real, original 3840 x 2160 PNG material; clean fallback until decoded.
-    picture("https://raw.githubusercontent.com/Vaylon-Codeing/PULS-Rivals-Skinchanger/main/assets/obsidian-4k.png.b64",x+2,y+2,w-4,h-4,2,"pulse-obsidian-material",0.76)
+    picture("https://raw.githubusercontent.com/Vaylon-Codeing/PULS-Rivals-Skinchanger/main/assets/obsidian-4k.png.b64",x+2,y+2,w-4,h-4,1,"pulse-obsidian-material",0.76)
     rect(x + 2, y + 2, w - 4, 39, C.bg, 3, 11, 0.80)
     line(x+16,y+41,x+w-16,y+41,C.line,4,1)
 
