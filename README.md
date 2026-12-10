@@ -1,32 +1,44 @@
 # PULSE / RIVALS
 
-Original PULSE interface prototype for Matcha LuaVM.
+A custom interface theme and responsive layout for the existing RIVALS skin changer on Matcha LuaVM.
 
-**UI author & maintainer:** floppa_Dampfy  
+**PULSE UI customization:** floppa_Dampfy  
 **Discord:** floppa_dampfy
 
-## Status: 0.1.0 preview
+## Version 0.2.0 — preview
 
-This release provides a native Matcha menu with independent configuration editing, skin and cosmetic mapping, skin swaps, visual and audio options, backup and reload actions. Names and values must be entered manually. It does not contain a skin-changing engine, image catalog, or an automated unlock system.
+- Dark graphite palette and violet accent
+- PULSE branding and redesigned About page
+- Vertical navigation on wide windows; compact navigation on smaller windows
+- Independent UI settings, shared upstream cosmetic configuration
+- Existing upstream pages and engine logic are retained rather than reimplemented
 
-## Launch
+## Launcher
 
-Inspect `loader.lua` before running it. The launcher registers the PULSE tab in Matcha, using the documented UI binding API.
+Review the source and its dependencies before execution.
 
 ```lua
 loadstring(game:HttpGet("https://raw.githubusercontent.com/Vaylon-Codeing/PULS-Rivals-Skinchanger/main/loader.lua"))()
 ```
 
-Open the PULSE / RIVALS tab. Stage your cosmetic mapping, then save the configuration. The preview does not apply changes to the game itself.
+The launcher retrieves the upstream GUI at runtime and applies targeted presentation changes in memory. It does not host a copy of the upstream GUI or engine. The original source, notice, and engine remain independent of PULSE. If a required source anchor changes, the launcher stops with an error instead of silently running a partially patched interface.
 
-## Interoperability
+## Upstream credits
 
-PULSE can read and write the text-based `rivals_config.lua` format used by Martini's separate RIVALS changer. Existing unknown sections and unrelated lines are preserved. A verified backup is created before overwriting an existing file. PULSE does not download, ship, execute, or claim authorship of that third-party engine. Any independently obtained compatible engine must be handled under its own terms.
+The original skin changer and GUI are not authored by PULSE. Credit remains with their respective developers and contributors.
 
-Reference: https://github.com/Martinikaws/RivalsSkinChangerFULLMATCHA
+- Martini (Martinikaws) — original skin changer.
+- mr.vage — main GUI contributor.
+- Gain — external UI inspiration, as acknowledged by the upstream GUI.
+- dantekarati — idea contributor.
+- choperr0333 / @Giounis — testers and supporters, as listed upstream.
+- WilliamO2025 — incremental apply work adapted from their fork, as documented upstream.
+- Other contributors and asset authors retain their respective rights.
 
-Matcha UI reference: https://huoadf.github.io/matcha-docs/ui-binding/
+Original project: https://github.com/Martinikaws/RivalsSkinChangerFULLMATCHA
 
-## Verification
+## Compatibility and security
 
-This is an untested preview for the documented Matcha UI API. It has not been run in Matcha or RIVALS. Do not treat it as a feature-complete replacement for the existing changer.
+The source anchors were checked against the upstream GUI when this preview was prepared. Matcha runtime and RIVALS gameplay tests have not been performed. Feature parity is intended, not verified. Upstream updates can break the launcher; remote code can change without notice. Use only in environments where the relevant modifications are permitted.
+
+PULSE publishes its own presentation patch only; no permission to redistribute upstream source is claimed.
